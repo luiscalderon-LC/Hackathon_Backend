@@ -1,0 +1,11 @@
+idCategoria,codigo,nombre,precio,stock
+1,P101,Tablet Samsung,850.00,15
+1,P102,Computadora,2800.00,10
+3,P103,Mouse inalambrico,65.00,25
+3,P104,Teclado mecanico,150.00,20
+2,P105,Archivador,18.00,40
+2,P106,Resaltador,5.50,60
+1,P107,Escaner,450.00,8
+3,P108,Parlante Bluetooth,120.00,18
+4,P109,Jabon liquido,12.00,35
+4,P110,Alcohol,10.00,50

@@ -1,0 +1,70 @@
+# ==========================================
+# SQL SERVER 2025 - HACKATHON
+# ==========================================
+
+services:
+  sqlserver:
+    image: 61076263/hackathon-sql-server:2025
+    container_name: sqlserver_hackathon
+
+    environment:
+      MSSQL_SA_PASSWORD: "${DB_PASSWORD}"
+      ACCEPT_EULA: "Y"
+      MSSQL_PID: "Developer"
+
+    ports:
+      - "1436:1433"
+
+    volumes:
+      - sqlserver_data:/var/opt/mssql
+
+    restart: unless-stopped
+
+volumes:
+  sqlserver_data:
+
+
+# ==========================================
+# CONSTRUCCION
+# ==========================================
+
+# 1. Descargar la imagen oficial de SQL Server 2025
+# docker pull mcr.microsoft.com/mssql/server:2025-latest
+
+# 2. Etiquetar con nuestro usuario de Docker Hub
+# docker tag mcr.microsoft.com/mssql/server:2025-latest 61076263/hackathon-sql-server:2025
+
+# 3. Iniciar sesion en Docker Hub
+# docker login
+
+# 4. Subir la imagen a Docker Hub
+# docker push 61076263/hackathon-sql-server:2025
+
+
+# ==========================================
+# DESPLIEGUE
+# ==========================================
+
+# 1. Descargar la imagen desde Docker Hub
+# docker pull 61076263/hackathon-sql-server:2025
+
+# 2. Levantar el contenedor de la base de datos
+# docker compose --env-file .env -f docker-compose/docker-composeBD.yml up -d
+
+# 3. Verificar que el contenedor este ejecutandose
+# docker ps
+
+# 4. Revisar los logs de SQL Server
+# docker logs sqlserver_hackathon --tail 30
+
+# 5. Copiar el script SQL al contenedor
+# docker cp database/script.sql sqlserver_hackathon:/tmp/script.sql
+
+# 6. Ejecutar el script de la base de datos
+# docker exec sqlserver_hackathon bash -c '/opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P "$MSSQL_SA_PASSWORD" -C -b -i /tmp/script.sql'
+
+# 7. Detener y eliminar el contenedor
+# docker compose --env-file .env -f docker-compose/docker-composeBD.yml down
+
+# 8. Reiniciar el contenedor
+# docker restart sqlserver_hackathon

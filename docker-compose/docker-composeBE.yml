@@ -1,0 +1,17 @@
+services:
+  backend:
+    image: 61076263/hackathon-backend:1.0
+    container_name: springboot_hackathon
+
+    environment:
+      DB_HOST: ${DB_HOST}
+      DB_PORT: ${DB_PORT}
+      DB_NAME: ${DB_NAME}
+      DB_USERNAME: ${DB_USERNAME}
+      DB_PASSWORD: ${DB_PASSWORD}
+      PORT: ${PORT}
+
+    ports:
+      - "8080:8080"
+
+    restart: unless-stopped
